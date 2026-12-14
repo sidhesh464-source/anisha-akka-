@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --color-lavender: #B69AE8;
+  --color-lavender-light: #E9DDFB;
+  --color-purple-deep: #7251A5;
+  --color-pink-soft: #F9EFFF;
+  --color-gold-champagne: #E8D6AE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #F9EFFF;
+    color: #3B265B;
+    overflow-x: hidden;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 40px rgba(114, 81, 165, 0.12);
+}
+
+.glass-card-dark {
+  background: rgba(59, 38, 91, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(233, 221, 251, 0.25);
+  box-shadow: 0 16px 48px rgba(32, 16, 56, 0.35);
+}
+
+.text-gradient-lavender {
+  background: linear-gradient(135deg, #7251A5 0%, #B69AE8 50%, #E8D6AE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow {
+    animation: none;
+  }
+}
